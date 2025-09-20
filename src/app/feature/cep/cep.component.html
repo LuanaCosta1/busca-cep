@@ -1,0 +1,67 @@
+<header class="header">
+  <label class="switch">
+    <input type="checkbox" (click)="toggleTheme()" [checked]="!isDarkTheme()" />
+    <span class="slider"></span>
+  </label>
+</header>
+
+<main class="container">
+  <form [formGroup]="form" (ngSubmit)="fetchCep()" class="container__form">
+    <div class="container__form__fieldset">
+      <input
+        id="cep"
+        type="text"
+        placeholder="Digite o cep"
+        formControlName="cep"
+        mask="00000-000"
+        [matTooltip]="cepTooltipInfo"
+      />
+      <button type="submit" class="icon-animate">
+        <mat-icon
+          aria-hidden="false"
+          aria-label="Ícone de busca"
+          [fontIcon]="fontIcon()"
+          [ngClass]="{
+            'icon-animate__icon': true,
+            'icon-animate--changing': iconChanging(),
+            'icon-animate--error': iconChanging() && fontIcon() === 'close'
+          }"
+        ></mat-icon>
+      </button>
+    </div>
+
+    <div class="container__form__errors">
+      @if (form.get('cep')?.hasError('required')) {
+      <div class="error">O CEP é <strong>obrigatório</strong></div>
+      } @if (form.get('cep')?.hasError('minlength')) {
+      <div class="error">O CEP deve ter <strong>8 dígitos</strong></div>
+      } @if (form.get('cep')?.hasError('maxlength')) {
+      <div class="error">O CEP deve ter no máximo <strong>8 dígitos</strong></div>
+      } @if (form.get('cep')?.hasError('pattern')) {
+      <div class="error">O CEP deve conter apenas <strong>números</strong></div>
+      }
+    </div>
+  </form>
+  <section class="container__result">
+    @if (loading() ) {
+    <mat-progress-bar style="margin-bottom: 20px" mode="indeterminate"></mat-progress-bar>
+    }
+    <p>
+      <strong>Tipo de Logradouro: </strong>
+      <span [appTypewriter]="data()?.address_type || ''"></span>
+    </p>
+    <p>
+      <strong>Nome do Logradouro: </strong>
+      <span [appTypewriter]="data()?.address_name || ''"></span>
+    </p>
+    <p><strong>Bairro: </strong> <span [appTypewriter]="data()?.district || ''"></span></p>
+    <p><strong>Cidade: </strong> <span [appTypewriter]="data()?.city || ''"></span></p>
+    <p><strong>Estado: </strong> <span [appTypewriter]="data()?.state || ''"></span></p>
+    <p><strong>Latitude: </strong> <span [appTypewriter]="data()?.lat || ''"></span></p>
+    <p><strong>Longitude: </strong> <span [appTypewriter]="data()?.lng || ''"></span></p>
+    <p><strong>IBGE: </strong> <span [appTypewriter]="data()?.city_ibge || ''"></span></p>
+    <p><strong>DDD: </strong> <span [appTypewriter]="data()?.ddd || ''"></span></p>
+  </section>
+</main>
+
+<div></div>

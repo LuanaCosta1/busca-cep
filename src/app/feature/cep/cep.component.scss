@@ -1,0 +1,217 @@
+$header-height: 10vh;
+
+.header {
+  width: 100%;
+  height: $header-height;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  
+.switch {
+  font-size: 17px;
+  position: relative;
+  display: inline-block;
+  width: 3.5em;
+  height: 2em;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  background-color: var(--highlight-color);
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transition: .5s;
+  border-radius: 30px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 1.4em;
+  width: 1.4em;
+  border-radius: 50%;
+  left: 10%;
+  bottom: 15%;
+  box-shadow: inset 8px -4px 0px 0px #fff;
+  background-color: var(--highlight-color);
+  transition: .5s;
+}
+
+input:checked + .slider {
+  background-color: var(--highlight-color);
+}
+
+input:checked + .slider:before {
+  transform: translateX(100%);
+  box-shadow: inset 15px -4px 0px 15px #fff;
+}
+}
+
+.icon-animate {
+  .icon-animate__icon {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s;
+    will-change: transform, color;
+    color: #fff;
+  }
+
+  &:active .icon-animate__icon,
+  .icon-animate__icon.icon-animate--changing.icon-animate--error,
+  .icon-animate__icon.icon-animate--error {
+    color: #f74a4a;
+  }
+
+  .icon-animate__icon.icon-animate--changing {
+    transform: scale(1.2) rotate(-20deg);
+    color: #50b147;
+  }
+}
+
+.container {
+  width: 100%;
+  height: calc(100vh - #{$header-height});
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: var(--text-color);
+  transition: color 0.3s ease;
+
+  &__form {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    justify-content: center;
+    border-radius: 10px;
+
+    &__fieldset {
+      display: flex;
+      align-items: center;
+      width: 100%;
+
+      input,
+      button {
+        color: var(--text-color);
+        border: 2px solid var(--highlight-color);
+        transition: background 0.3s, border-color 0.3s, color 0.3s;
+      }
+
+      input {
+        flex: 1;
+        height: 42px;
+        padding: 0 12px;
+        font-size: 16px;
+        margin-right: -1px;
+        border-radius: 8px 0 0 8px;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+
+        &:focus {
+          outline: none;
+          border-color: var(--highlight-color);
+          box-shadow: 0 0 5px var(--highlight-color);
+          color: #fff;
+        }
+      }
+
+      button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 42px;
+        padding: 0 16px;
+        font-size: 16px;
+        border-left: none;
+        cursor: pointer;
+        border-radius: 0 8px 8px 0;
+        background-color: var(--highlight-color);
+        color: #fff;
+
+        &:hover {
+          background-color: var(--text-color);
+          color: #fff;
+        }
+      }
+    }
+
+    &__errors {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+
+      mat-icon {
+        width: 20px;
+        height: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 16px;
+        color: #fff;
+      }
+    }
+  }
+
+  &__result {
+    background-color: transparent;
+    width: 400px;
+    max-width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    box-sizing: border-box;
+    color: var(--text-color);
+    border-radius: 10px;
+    border: 1px solid var(--highlight-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.error {
+  color: var(--highlight-color);
+  font-size: 14px;
+}
+
+@media (max-width: 500px) {
+  .container {
+    padding: 10px;
+    min-height: 90vh;
+
+    &__form {
+      max-width: 100%;
+      padding: 10px;
+
+      &__fieldset {
+        flex-direction: column;
+        align-items: stretch;
+
+        input,
+        button {
+          margin-right: 0;
+          border-left: 1px solid var(--highlight-color);
+        }
+
+        button {
+          margin-top: 8px;
+          border-left: 1px solid var(--highlight-color);
+        }
+      }
+    }
+
+    &__result {
+      width: 100%;
+      padding: 10px;
+      margin-top: 15px;
+    }
+  }
+}
